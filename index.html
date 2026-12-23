@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>ABO 7RB | Rayan</title>
+<style>
+:root{--bg:#080e19;--panel:#101c2c;--panel2:#0c1625;--line:#23364d;--blue:#1687ee;--text:#e8f1fb;--muted:#91a5bb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#19314b 0,#080e19 55%);color:var(--text);font:14px system-ui,Arial}
+.app{max-width:760px;margin:24px auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{font-weight:800;letter-spacing:.4px}.status{font-size:11px;color:#75d6a6;border:1px solid #24533f;padding:5px 9px;border-radius:20px}
+.panel{background:linear-gradient(145deg,#122137,#0d1726);border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:0 14px 40px #0005}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.device{background:#0a1422;border:1px solid var(--line);padding:10px;border-radius:8px}.device small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.device b{font-size:12px}
+.tabs{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:15px}.tab{background:none;color:#9db0c5;border:0;padding:10px 12px;white-space:nowrap;font:inherit;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:#fff;border-color:var(--blue)}
+h2{font-size:13px;margin:0 0 13px;letter-spacing:.5px}.section{background:#0a1422;border:1px solid #1c3047;border-radius:9px;padding:13px;margin-bottom:12px}
+input[type=file]{width:100%;color:var(--muted);font-size:12px}audio{width:100%;height:36px;margin-top:10px}
+.controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn{border:0;border-radius:6px;padding:9px 15px;color:white;background:#147ee0;font-weight:700;cursor:pointer}.btn.gray{background:#26384d}.btn.red{background:#a83443}.btn:active{transform:scale(.98)}
+.control{margin:16px 0}.control-head{display:flex;justify-content:space-between;color:#b9c9d9;font-size:12px;margin-bottom:7px}input[type=range]{width:100%;accent-color:#1687ee}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.eq{background:#0a1422;padding:10px;border:1px solid var(--line);border-radius:8px;text-align:center}.eq input{writing-mode:vertical-lr;direction:rtl;height:90px;width:22px;margin-top:7px}
+.hidden{display:none}.note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:12px}
+select{background:#0a1422;color:#e8f1fb;border:1px solid var(--line);padding:8px;border-radius:6px;width:100%}
+@media(max-width:520px){.app{margin:8px auto;padding:10px}.devices{gap:7px}.tab{padding:10px 9px;font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">ABO 7RB <span style="color:#4aa8ff">| Rayan</span></div><div class="status">● AUDIO READY</div></header>
+<div class="devices"><div class="device"><small>INPUT DEVICE</small><b>Default Microphone</b></div><div class="device"><small>DSP ENGINE</small><b>CardCore DSP</b></div></div>
+<div class="panel">
+<nav class="tabs">
+<button class="tab" data-tab="rooms">Rooms</button><button class="tab" data-tab="voice">Voice Masks</button><button class="tab" data-tab="equalizer">Equalizer</button><button class="tab active" data-tab="clips">Sound Clips</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
+<section id="clips">
+<h2>SOUND CLIPS / AUDIO PLAYER</h2>
+<div class="section"><label style="display:block;font-size:11px;color:#9db0c5;margin-bottom:9px">Select MP3 / M4A Audio File</label>
+<input id="file" type="file" accept="audio/*"><audio id="audio" controls></audio>
+<div class="controls"><button class="btn" id="play">Play File</button><button class="btn gray" id="pause">Pause</button><button class="btn red" id="stop">Stop File</button></div></div>
+<div class="section"><h2>SONG CONTROLS</h2>
+<div class="control"><div class="control-head"><span>Song Volume</span><b id="volVal">100%</b></div><input id="vol" type="range" min="0" max="150" value="100"></div>
+<div class="control"><div class="control-head"><span>Song Reverb</span><b id="revVal">0%</b></div><input id="rev" type="range" min="0" max="100" value="0"></div>
+</div><p class="note">اختر ملف صوتي من جهازك ثم شغّله وتحكّم بمستوى الصوت والصدى. معالجة الصوت تعمل أثناء تشغيل الملف داخل الصفحة.</p>
+</section>
+<section id="equalizer" class="hidden"><h2>10 BAND EQUALIZER</h2><div class="grid" id="eqgrid"></div><div class="controls"><button class="btn gray" id="flat">Reset Equalizer</button></div></section>
+<section id="rooms" class="hidden"><h2>ROOM PRESETS</h2><div class="grid"><button class="btn gray preset" data-v="0">Studio</button><button class="btn gray preset" data-v="20">Small Room</button><button class="btn gray preset" data-v="45">Large Hall</button></div><p class="note">إعدادات جاهزة لتغيير مقدار الصدى أثناء تشغيل الصوت.</p></section>
+<section id="voice" class="hidden"><h2>VOICE MASKS</h2><div class="section"><p>اختيارات نغمة تجريبية للصوت المشغّل:</p><select id="voiceMode"><option value="1">Normal</option><option value="0.85">Low Pitch</option><option value="1.15">High Pitch</option></select><p class="note">تغيير النغمة متاح للملفات الصوتية المدعومة في المتصفح.</p></div></section>
+<section id="settings" class="hidden"><h2>SETTINGS</h2><div class="section"><label>Audio output</label><p class="note">يستخدم الموقع مخرج الصوت الافتراضي في جهازك. تحكم بصوت الجهاز من إعدادات النظام.</p></div></section>
+</div></main>
+<script>
+const audio=document.getElementById('audio');let ctx,source,gain,wet,dry,convolver,eqNodes=[];
+function setup(){if(ctx)return;ctx=new (window.AudioContext||window.webkitAudioContext)();source=ctx.createMediaElementSource(audio);gain=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();convolver=ctx.createConvolver();let len=ctx.sampleRate*2,buf=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){let d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}convolver.buffer=buf;source.connect(gain);gain.connect(dry);dry.connect(ctx.destination);gain.connect(convolver);convolver.connect(wet);wet.connect(ctx.destination);dry.gain.value=1;wet.gain.value=0;}
+document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(f){audio.src=URL.createObjectURL(f);audio.load()}};
+document.getElementById('play').onclick=async()=>{setup();await ctx.resume();audio.play()};document.getElementById('pause').onclick=()=>audio.pause();document.getElementById('stop').onclick=()=>{audio.pause();audio.currentTime=0};
+document.getElementById('vol').oninput=e=>{let v=+e.target.value;document.getElementById('volVal').textContent=v+'%';if(gain)gain.gain.value=v/100};
+document.getElementById('rev').oninput=e=>setReverb(+e.target.value);function setReverb(v){document.getElementById('rev').value=v;document.getElementById('revVal').textContent=v+'%';if(wet){wet.gain.value=v/100;dry.gain.value=1-v/150}}
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>setReverb(+b.dataset.v));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['rooms','voice','equalizer','clips','settings'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab))});
+const freqs=[60,120,250,500,1000,2000,4000,8000,12000,16000],labels=['60Hz','120Hz','250Hz','500Hz','1kHz','2kHz','4kHz','8kHz','12kHz','16kHz'];let grid=document.getElementById('eqgrid');
+freqs.forEach((f,i)=>{let box=document.createElement('div');box.className='eq';box.innerHTML='<b>'+labels[i]+'</b><br><input type="range" min="-12" max="12" value="0" orient="vertical"><div class="db">0 dB</div>';grid.appendChild(box);box.querySelector('input').oninput=e=>{box.querySelector('.db').textContent=e.target.value+' dB';if(eqNodes[i])eqNodes[i].gain.value=+e.target.value}}); 
+document.getElementById('flat').onclick=()=>document.querySelectorAll('.eq input').forEach(x=>{x.value=0;x.dispatchEvent(new Event('input'))});
+document.getElementById('voiceMode').onchange=e=>{if(audio.preservesPitch!==undefined)audio.preservesPitch=false;audio.playbackRate=+e.target.value};
+</script></body></html>
