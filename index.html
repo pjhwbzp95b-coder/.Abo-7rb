@@ -1,87 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050505"><title>ABO 7RB | Rayan</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABO 7RB | Rayan</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f4f4;font:15px system-ui,Arial}
-main{max-width:680px;margin:22px auto;padding:14px}.card{background:#101010;border:1px solid #292929;border-radius:14px;padding:18px;box-shadow:0 12px 35px #000}
-h1{font-size:19px;margin:0 0 5px}.sub{color:#888;font-size:12px;margin-bottom:18px}
-.section{background:#080808;border:1px solid #292929;border-radius:10px;padding:14px;margin:12px 0}
-label{display:block;color:#bbb;font-size:12px;margin-bottom:8px}input[type=file]{width:100%;color:#aaa}
-audio{width:100%;margin-top:12px;height:38px}
-button,a{border:1px solid #444;background:#eee;color:#050505;padding:10px 14px;border-radius:7px;font-weight:750;text-decoration:none;cursor:pointer;font:inherit}
-button.alt,a.alt{background:#191919;color:#eee;border-color:#444}
-button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-input[type=range]{width:100%;accent-color:#eee}.row{display:flex;justify-content:space-between;color:#bbb;font-size:12px;margin:15px 0 7px}
-.note{font-size:11px;color:#888;line-height:1.8}.status{font-size:12px;color:#aaa;margin-top:12px}
-</style></head>
-<body><main><div class="card">
-<h1>ABO 7RB <span style="color:#888">| Rayan</span></h1><div class="sub">BLACK AUDIO MIXER · تسجيل المايك مع الأغنية</div>
-<div class="section">
-<label>1) اختر أغنية من جهازك</label><input id="songFile" type="file" accept="audio/*">
-<audio id="song" controls></audio>
-</div>
-<div class="section">
-<label>2) تحكم بالمستويات</label>
-<div class="row"><span>مستوى الأغنية</span><b id="songText">80%</b></div><input id="songLevel" type="range" min="0" max="100" value="80">
-<div class="row"><span>مستوى المايك في التسجيل</span><b id="micText">80%</b></div><input id="micLevel" type="range" min="0" max="100" value="80">
-<p class="note">خلّ المستويات معتدلة لتجنب التشويش أو ارتفاع الصوت المؤذي. لا توصل صوت المايك مباشرة بالسماعات أثناء التسجيل لتجنب الصفير.</p>
-</div>
-<div class="section">
-<label>3) تسجيل الأغنية وصوتك معاً</label>
-<div class="actions"><button id="start">● بدء التسجيل</button><button id="stop" class="alt" disabled>إيقاف التسجيل</button></div>
-<div class="status" id="status">جاهز — اختر أغنية ثم ابدأ التسجيل.</div>
-<audio id="result" controls></audio>
-<div class="actions"><a id="download" class="alt" style="display:none" download="abo7rb-mix.webm">تحميل التسجيل</a></div>
-</div>
-<p class="note">سيطلب المتصفح إذن الميكروفون. يعمل على موقع منشور عبر HTTPS أو localhost. التسجيل الناتج يحتوي على صوت الأغنية والمايك في ملف واحد.</p>
-</div></main>
-<script>
-const $=id=>document.getElementById(id);
-let ctx, songSource, songGain, micGain, micStream, recorder, chunks=[], mixDestination;
-function setup(){
- if(ctx)return;
- ctx=new(window.AudioContext||window.webkitAudioContext)();
- songSource=ctx.createMediaElementSource($('song'));
- songGain=ctx.createGain();micGain=ctx.createGain();
- mixDestination=ctx.createMediaStreamDestination();
- songSource.connect(songGain);songGain.connect(mixDestination);
- // Route song to the user's normal output for listening.
- songGain.connect(ctx.destination);
+*{box-sizing:border-box}
+body{
+margin:0;background:#050505;color:white;
+font-family:Arial,sans-serif
 }
-$('songFile').addEventListener('change',e=>{
- const f=e.target.files[0];if(f){$('song').src=URL.createObjectURL(f);$('song').load();}
-});
-$('songLevel').oninput=e=>{$('songText').textContent=e.target.value+'%';if(songGain)songGain.gain.value=+e.target.value/100};
-$('micLevel').oninput=e=>{$('micText').textContent=e.target.value+'%';if(micGain)micGain.gain.value=+e.target.value/100};
-$('start').onclick=async()=>{
- if(!$('song').src){alert('اختر أغنية أولاً.');return;}
- try{
-  setup();await ctx.resume();
-  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const micSource=ctx.createMediaStreamSource(micStream);
-  micGain=ctx.createGain();micGain.gain.value=+$('micLevel').value/100;
-  songGain.gain.value=+$('songLevel').value/100;
-  micSource.connect(micGain);micGain.connect(mixDestination);
-  chunks=[];
-  const mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'audio/webm';
-  recorder=new MediaRecorder(mixDestination.stream,{mimeType:mime});
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:recorder.mimeType}),url=URL.createObjectURL(blob);
-   $('result').src=url;$('download').href=url;$('download').style.display='inline-block';
-   micStream?.getTracks().forEach(t=>t.stop());$('status').textContent='اكتمل التسجيل — شغّل الملف أو حمّله.';
-  };
-  recorder.start();$('song').currentTime=0;await $('song').play();
-  $('start').disabled=true;$('stop').disabled=false;$('status').textContent='جاري تسجيل الأغنية والمايك معاً...';
- }catch(err){
-  micStream?.getTracks().forEach(t=>t.stop());
-  $('status').textContent='تعذر البدء. تأكد من السماح بالمايك واستخدام HTTPS، ثم جرّب مرة أخرى.';
- }
+main{max-width:650px;margin:30px auto;padding:15px}
+.box{
+background:#101010;border:1px solid #333;
+border-radius:15px;padding:22px
+}
+h2{font-size:21px}
+p{color:#aaa;font-size:13px}
+input,button{width:100%;margin-top:15px}
+input[type=file]{color:white}
+input[type=range]{accent-color:white}
+audio{width:100%;margin-top:20px}
+button{
+background:#eee;color:#000;border:0;
+padding:13px;border-radius:8px;
+font-weight:bold;cursor:pointer
+}
+.value{color:white;float:left}
+</style>
+</head>
+<body>
+<main>
+<div class="box">
+<h2>ABO 7RB | Rayan 🖤</h2>
+<p>BLACK AUDIO AMPLIFIER</p>
+
+<h3>اختيار الأغنية</h3>
+<input type="file" id="file" accept="audio/*">
+<audio id="audio" controls></audio>
+
+<h3>قوة الصوت <span class="value" id="v">100%</span></h3>
+<input type="range" id="volume" min="0" max="150" value="100">
+
+<h3>الصدى REVERB <span class="value" id="r">0%</span></h3>
+<input type="range" id="reverb" min="0" max="100" value="0">
+
+<button id="play">تشغيل الأغنية</button>
+<button id="pause">إيقاف الأغنية</button>
+<button id="reset">إعادة الإعدادات</button>
+
+<p>ABO 7RB BLACK EDITION</p>
+</div>
+</main>
+
+<script>
+const audio=document.getElementById("audio");
+let ctx,source,gain,dry,wet;
+
+function setup(){
+if(ctx)return;
+
+ctx=new(window.AudioContext||window.webkitAudioContext)();
+
+source=ctx.createMediaElementSource(audio);
+gain=ctx.createGain();
+dry=ctx.createGain();
+wet=ctx.createGain();
+
+const convolver=ctx.createConvolver();
+const length=ctx.sampleRate*2;
+const buffer=ctx.createBuffer(2,length,ctx.sampleRate);
+
+for(let c=0;c<2;c++){
+const data=buffer.getChannelData(c);
+for(let i=0;i<length;i++){
+data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
+}
+}
+
+convolver.buffer=buffer;
+
+source.connect(gain);
+gain.connect(dry);
+dry.connect(ctx.destination);
+
+gain.connect(convolver);
+convolver.connect(wet);
+wet.connect(ctx.destination);
+
+update();
+}
+
+function update(){
+if(!gain)return;
+
+gain.gain.value=
+Number(document.getElementById("volume").value)/100;
+
+let r=Number(document.getElementById("reverb").value)/100;
+
+wet.gain.value=r*.5;
+dry.gain.value=1-r*.35;
+}
+
+document.getElementById("file").onchange=e=>{
+const f=e.target.files[0];
+if(f){
+audio.src=URL.createObjectURL(f);
+audio.load();
+}
 };
-$('stop').onclick=()=>{
- if(recorder&&recorder.state!=='inactive')recorder.stop();
- $('song').pause();$('start').disabled=false;$('stop').disabled=true;
+
+document.getElementById("volume").oninput=e=>{
+document.getElementById("v").textContent=e.target.value+"%";
+update();
 };
-</script></body></html>
+
+document.getElementById("reverb").oninput=e=>{
+document.getElementById("r").textContent=e.target.value+"%";
+update();
+};
+
+document.getElementById("play").onclick=async()=>{
+if(!audio.src)return alert("اختر أغنية أولاً");
+setup();
+await ctx.resume();
+audio.play();
+};
+
+document.getElementById("pause").onclick=()=>{
+audio.pause();
+};
+
+document.getElementById("reset").onclick=()=>{
+document.getElementById("volume").value=100;
+document.getElementById("reverb").value=0;
+document.getElementById("v").textContent="100%";
+document.getElementById("r").textContent="0%";
+update();
+};
+</script>
+</body>
+</html>
