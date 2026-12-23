@@ -1,144 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABO 7RB | Rayan</title>
+<title>ABO 7RB | الطمرات</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#050505;color:white;
-font-family:Arial,sans-serif
-}
-main{max-width:650px;margin:30px auto;padding:15px}
-.box{
-background:#101010;border:1px solid #333;
-border-radius:15px;padding:22px
-}
-h2{font-size:21px}
-p{color:#aaa;font-size:13px}
-input,button{width:100%;margin-top:15px}
-input[type=file]{color:white}
-input[type=range]{accent-color:white}
+body{margin:0;background:#08090d;color:white;font-family:Arial,sans-serif;padding:20px}
+main{max-width:650px;margin:35px auto}
+h1{text-align:center;font-size:36px}
+h1 span{color:#baff35}
+.desc{text-align:center;color:#999;margin-bottom:25px}
+.card{background:#13151d;border:1px solid #292d3a;border-radius:20px;padding:20px;margin:15px 0}
+.upload{display:block;text-align:center;padding:25px;border:2px dashed #454b5b;border-radius:15px;cursor:pointer}
+input[type=file]{display:none}
+button{background:#baff35;color:#111;border:0;padding:12px 20px;border-radius:12px;font-weight:bold;cursor:pointer}
 audio{width:100%;margin-top:20px}
-button{
-background:#eee;color:#000;border:0;
-padding:13px;border-radius:8px;
-font-weight:bold;cursor:pointer
-}
-.value{color:white;float:left}
+.control{margin:22px 0}
+.control label{display:flex;justify-content:space-between;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:#baff35}
+.value{color:#baff35}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}
+.buttons button{flex:1}
+.secondary{background:#252a35;color:white}
+#status{text-align:center;color:#baff35;font-size:13px;margin-top:15px}
 </style>
 </head>
 <body>
 <main>
-<div class="box">
-<h2>ABO 7RB | Rayan 🖤</h2>
-<p>BLACK AUDIO AMPLIFIER</p>
+<h1>ABO 7RB <span>♛</span></h1>
+<p class="desc">T A M R A T • ECHO STUDIO</p>
 
-<h3>اختيار الأغنية</h3>
-<input type="file" id="file" accept="audio/*">
+<div class="card">
+<label class="upload">
+<div style="font-size:35px">🎵</div>
+<h3>اختر أغنيتك</h3>
+<p style="color:#999">ارفع ملف MP3 أو WAV من جهازك</p>
+<button type="button">اختيار الأغنية</button>
+<input id="file" type="file" accept="audio/*">
+</label>
 <audio id="audio" controls></audio>
-
-<h3>قوة الصوت <span class="value" id="v">100%</span></h3>
-<input type="range" id="volume" min="0" max="150" value="100">
-
-<h3>الصدى REVERB <span class="value" id="r">0%</span></h3>
-<input type="range" id="reverb" min="0" max="100" value="0">
-
-<button id="play">تشغيل الأغنية</button>
-<button id="pause">إيقاف الأغنية</button>
-<button id="reset">إعادة الإعدادات</button>
-
-<p>ABO 7RB BLACK EDITION</p>
+<div id="status">بانتظار اختيار الأغنية</div>
 </div>
+
+<div class="card">
+<h3>🎚️ إعدادات الصوت</h3>
+
+<div class="control">
+<label>قوة الصوت <span class="value" id="volV">100%</span></label>
+<input id="vol" type="range" min="0" max="100" value="100">
+</div>
+
+<div class="control">
+<label>الصدى ECHO <span class="value" id="echoV">45%</span></label>
+<input id="echo" type="range" min="0" max="100" value="45">
+</div>
+
+<div class="control">
+<label>تكرار الصدى FEEDBACK <span class="value" id="feedbackV">35%</span></label>
+<input id="feedback" type="range" min="0" max="85" value="35">
+</div>
+
+<div class="control">
+<label>البيس BASS <span class="value" id="bassV">50%</span></label>
+<input id="bass" type="range" min="0" max="100" value="50">
+</div>
+
+<div class="buttons">
+<button onclick="preset(75,55,75)">🔥 طمرات</button>
+<button onclick="preset(45,35,50)">🎧 صدى</button>
+<button class="secondary" onclick="preset(0,0,50)">إيقاف التأثير</button>
+</div>
+</div>
+
+<div class="card">
+<h3>🎛️ التحكم</h3>
+<div class="buttons">
+<button onclick="play()">▶ تشغيل</button>
+<button class="secondary" onclick="pause()">⏸ إيقاف</button>
+<button class="secondary" onclick="reset()">↺ تصفير</button>
+</div>
+</div>
+<p class="desc">ABO 7RB © 2026</p>
 </main>
 
 <script>
-const audio=document.getElementById("audio");
-let ctx,source,gain,dry,wet;
+const audio=document.getElementById('audio');
+const file=document.getElementById('file');
+let ctx,source,delay,feedback,gain,filter,wet,dry;
+
+file.onchange=()=>{
+ const f=file.files[0];
+ if(!f)return;
+ audio.src=URL.createObjectURL(f);
+ document.getElementById('status').textContent=f.name;
+};
 
 function setup(){
-if(ctx)return;
+ if(ctx)return;
+ ctx=new(window.AudioContext||window.webkitAudioContext)();
+ source=ctx.createMediaElementSource(audio);
+ delay=ctx.createDelay(2);
+ feedback=ctx.createGain();
+ gain=ctx.createGain();
+ filter=ctx.createBiquadFilter();
+ wet=ctx.createGain();
+ dry=ctx.createGain();
 
-ctx=new(window.AudioContext||window.webkitAudioContext)();
+ delay.delayTime.value=.32;
+ feedback.gain.value=.35;
+ filter.type='lowshelf';
+ filter.frequency.value=150;
 
-source=ctx.createMediaElementSource(audio);
-gain=ctx.createGain();
-dry=ctx.createGain();
-wet=ctx.createGain();
+ source.connect(dry);
+ dry.connect(ctx.destination);
 
-const convolver=ctx.createConvolver();
-const length=ctx.sampleRate*2;
-const buffer=ctx.createBuffer(2,length,ctx.sampleRate);
-
-for(let c=0;c<2;c++){
-const data=buffer.getChannelData(c);
-for(let i=0;i<length;i++){
-data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
-}
-}
-
-convolver.buffer=buffer;
-
-source.connect(gain);
-gain.connect(dry);
-dry.connect(ctx.destination);
-
-gain.connect(convolver);
-convolver.connect(wet);
-wet.connect(ctx.destination);
-
-update();
+ source.connect(filter);
+ filter.connect(delay);
+ delay.connect(feedback);
+ feedback.connect(delay);
+ delay.connect(wet);
+ wet.connect(ctx.destination);
 }
 
 function update(){
-if(!gain)return;
-
-gain.gain.value=
-Number(document.getElementById("volume").value)/100;
-
-let r=Number(document.getElementById("reverb").value)/100;
-
-wet.gain.value=r*.5;
-dry.gain.value=1-r*.35;
+ if(!ctx)return;
+ gain.gain.value=1;
+ wet.gain.value=Number(document.getElementById('echo').value)/100;
+ dry.gain.value=1;
+ feedback.gain.value=Number(document.getElementById('feedback').value)/100;
+ filter.gain.value=(Number(document.getElementById('bass').value)-50)*0.35;
+ audio.volume=Number(document.getElementById('vol').value)/100;
 }
 
-document.getElementById("file").onchange=e=>{
-const f=e.target.files[0];
-if(f){
-audio.src=URL.createObjectURL(f);
-audio.load();
+['vol','echo','feedback','bass'].forEach(id=>{
+ document.getElementById(id).oninput=e=>{
+  document.getElementById(id+'V').textContent=e.target.value+'%';
+  update();
+ };
+});
+
+async function play(){
+ if(!audio.src){alert('اختر أغنية أولاً');return}
+ setup();
+ await ctx.resume();
+ update();
+ audio.play();
 }
-};
-
-document.getElementById("volume").oninput=e=>{
-document.getElementById("v").textContent=e.target.value+"%";
-update();
-};
-
-document.getElementById("reverb").oninput=e=>{
-document.getElementById("r").textContent=e.target.value+"%";
-update();
-};
-
-document.getElementById("play").onclick=async()=>{
-if(!audio.src)return alert("اختر أغنية أولاً");
-setup();
-await ctx.resume();
-audio.play();
-};
-
-document.getElementById("pause").onclick=()=>{
-audio.pause();
-};
-
-document.getElementById("reset").onclick=()=>{
-document.getElementById("volume").value=100;
-document.getElementById("reverb").value=0;
-document.getElementById("v").textContent="100%";
-document.getElementById("r").textContent="0%";
-update();
-};
+function pause(){audio.pause()}
+function reset(){
+ document.getElementById('vol').value=100;
+ document.getElementById('echo').value=0;
+ document.getElementById('feedback').value=0;
+ document.getElementById('bass').value=50;
+ ['vol','echo','feedback','bass'].forEach(id=>{
+ document.getElementById(id+'V').textContent=document.getElementById(id).value+'%';
+ });
+ update();
+}
+function preset(e,f,b){
+ document.getElementById('echo').value=e;
+ document.getElementById('feedback').value=f;
+ document.getElementById('bass').value=b;
+ ['echo','feedback','bass'].forEach(id=>{
+ document.getElementById(id+'V').textContent=document.getElementById(id).value+'%';
+ });
+ update();
+}
+audio.onplay=()=>document.getElementById('status').textContent='🎵 الأغنية تعمل';
+audio.onpause=()=>document.getElementById('status').textContent='⏸ متوقف';
 </script>
 </body>
 </html>
