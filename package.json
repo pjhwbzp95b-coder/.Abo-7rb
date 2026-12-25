@@ -1,0 +1,61 @@
+/** Abo 7rb — spam engine */
+const log = require('./logger');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function pickChannel(client, cfg) {
+  if (cfg.channelId) {
+    return client.channels.cache.get(cfg.channelId)
+      || (await client.channels.fetch(cfg.channelId).catch(() => null));
+  }
+
+  const guilds = cfg.guildId
+    ? [client.guilds.cache.get(cfg.guildId)].filter(Boolean)
+    : [...client.guilds.cache.values()];
+
+  for (const g of guilds) {
+    const ch = g.channels.cache.find(
+      (c) => c.type === 'GUILD_TEXT' && c.permissionsFor(g.members.me)?.has('SEND_MESSAGES')
+    );
+    if (ch) return ch;
+  }
+  return null;
+}
+
+async function spam(client, cfg, tag = '') {
+  const channel = await pickChannel(client, cfg);
+  if (!channel) {
+    log.err(`${tag} ما لقيت قناة أقدر أرسل فيها`);
+    return;
+  }
+
+  const pool = Array.isArray(cfg.messages) && cfg.messages.length
+    ? cfg.messages
+    : ['Abo 7rb'];
+
+  log.info(`${tag} بدء الضرب في #${channel.name ?? channel.id} كل ${cfg.interval}ms`);
+
+  let sent = 0;
+  while (!client.destroyed) {
+    const text = pool[sent % pool.length];
+    try {
+      await channel.send({ content: text, tts: !!cfg.tts });
+      sent++;
+      log.ok(`${tag} #${sent} → ${text.slice(0, 40)}`);
+    } catch (e) {
+      log.warn(`${tag} فشل إرسال (${e.message}) — إعادة محاولة`);
+      await sleep(2500);
+      continue;
+    }
+
+    if (cfg.spamCount > 0 && sent >= cfg.spamCount) {
+      log.ok(`${tag} خلص العدد المطلوب (${sent})`);
+      break;
+    }
+
+    await sleep(cfg.interval + Math.floor(Math.random() * (cfg.jitter || 0)));
+  }
+
+  log.info(`${tag} إجمالي المرسل: ${sent}`);
+}
+
+module.exports = { spam };
