@@ -1,91 +1,50 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="ABO 7RB Developer — منصة أدوات المطورين">
-  <title>ABO 7RB | Developer Center</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abo 7rb</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:grid;place-items:center;
+background:radial-gradient(circle at top,#302044,#08080e 65%);
+color:white;font-family:Arial;padding:20px
+}
+main{
+width:100%;max-width:450px;background:#151421;
+border:1px solid #39304d;border-radius:22px;
+padding:25px;box-shadow:0 15px 50px #0008
+}
+h1{text-align:center;color:#e8cc91}
+p{text-align:center;color:#aaa}
+input,textarea{
+width:100%;padding:14px;margin:10px 0;
+background:#090912;border:1px solid #39304d;
+border-radius:10px;color:white;font-size:15px
+}
+textarea{height:140px;resize:vertical}
+button{
+width:100%;padding:14px;border:0;border-radius:10px;
+background:linear-gradient(90deg,#e8cc91,#ad91e9);
+font-weight:bold;font-size:16px;cursor:pointer
+}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="ABO 7RB home"><span class="brand-mark">A</span><span>ABO 7RB<span class="brand-sub">DEVELOPER CENTER</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-    <nav id="mainNav">
-      <a href="#home" class="nav-link active">الرئيسية</a>
-      <a href="#tools" class="nav-link">الأدوات</a>
-      <a href="#workspace" class="nav-link">مساحة العمل</a>
-      <a href="#about" class="nav-link">حول</a>
-    </nav>
-    <span class="status"><i></i> النظام جاهز</span>
-  </header>
+<main>
+<h1>✦ Abo 7rb ✦</h1>
+<p>اترك لي رسالة سرية</p>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> DEVELOPER TOOLKIT / VERSION 1.0</div>
-        <h1>ابنِ أفكارك.<br><span>واكتبها كود.</span></h1>
-        <p>مساحة عمل بسيطة للمطورين: أنشئ قوالب، نسّق JSON، افحص النصوص، وخطط ملفات مشروعك من مكان واحد.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#tools">استكشف الأدوات <span>↙</span></a>
-          <a class="btn btn-ghost" href="#workspace">افتح مساحة العمل</a>
-        </div>
-        <div class="hero-meta"><span>● أدوات تعمل داخل المتصفح</span><span>● لا تحتاج تسجيل دخول</span></div>
-      </div>
-      <div class="hero-card">
-        <div class="window-bar"><div><b></b><b></b><b></b></div><span>project.js</span><span class="window-tag">LIVE PREVIEW</span></div>
-        <pre><code><span class="code-purple">const</span> project = {
-  <span class="code-blue">name</span>: <span class="code-green">"ABO 7RB"</span>,
-  <span class="code-blue">mode</span>: <span class="code-green">"build"</span>,
-  ready: <span class="code-orange">true</span>
-};
+<form action="https://formsubmit.co/b80501776@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="رسالة جديدة - Abo 7rb">
+<input type="hidden" name="_captcha" value="true">
 
-<span class="code-purple">function</span> <span class="code-yellow">create</span>() {
-  <span class="code-purple">return</span> <span class="code-green">"Let's build."</span>;
-}</code></pre>
-        <div class="terminal-line"><span>➜</span> <span id="terminalText">Workspace initialized</span><i></i></div>
-      </div>
-    </section>
+<input type="text" name="الاسم" placeholder="اسمك (اختياري)">
+<textarea name="الرسالة" placeholder="اكتب رسالتك..." required></textarea>
 
-    <section class="section" id="tools">
-      <div class="section-heading"><div><div class="eyebrow">YOUR TOOLBOX</div><h2>أدوات المطورين</h2></div><p>اختر الأداة وابدأ مباشرة.</p></div>
-      <div class="tool-grid">
-        <button class="tool-card" data-tool="json"><span class="tool-icon">{ }</span><strong>JSON Formatter</strong><small>تنسيق وفحص JSON</small><span class="card-arrow">↗</span></button>
-        <button class="tool-card" data-tool="counter"><span class="tool-icon">Aa</span><strong>Text Analyzer</strong><small>عدد الكلمات والحروف</small><span class="card-arrow">↗</span></button>
-        <button class="tool-card" data-tool="base64"><span class="tool-icon">64</span><strong>Base64 Tool</strong><small>ترميز وفك ترميز النص</small><span class="card-arrow">↗</span></button>
-        <button class="tool-card" data-tool="timestamp"><span class="tool-icon">◷</span><strong>Time Converter</strong><small>تحويل الوقت إلى Unix</small><span class="card-arrow">↗</span></button>
-        <button class="tool-card" data-tool="snippet"><span class="tool-icon">&lt;/&gt;</span><strong>Code Snippets</strong><small>قوالب HTML وCSS وJS</small><span class="card-arrow">↗</span></button>
-        <button class="tool-card" data-tool="planner"><span class="tool-icon">▤</span><strong>File Planner</strong><small>إنشاء هيكل ملفات مشروع</small><span class="card-arrow">↗</span></button>
-      </div>
-    </section>
-
-    <section class="section workspace-section" id="workspace">
-      <div class="section-heading"><div><div class="eyebrow">QUICK WORKSPACE</div><h2>مساحة العمل</h2></div><p>اكتب أو الصق النص ثم اختر العملية.</p></div>
-      <div class="workspace">
-        <div class="workspace-top"><div><span class="live-dot"></span> EDITOR <span class="muted">/ browser local</span></div><button class="small-btn" id="clearBtn">مسح المحتوى</button></div>
-        <textarea id="editor" spellcheck="false" placeholder="اكتب الكود أو النص هنا..."></textarea>
-        <div class="workspace-actions">
-          <select id="actionSelect" aria-label="اختر العملية">
-            <option value="json">تنسيق JSON</option><option value="minify">ضغط JSON</option>
-            <option value="upper">تحويل إلى أحرف كبيرة</option><option value="lower">تحويل إلى أحرف صغيرة</option>
-            <option value="base64encode">ترميز Base64</option><option value="base64decode">فك Base64</option>
-          </select>
-          <button class="btn btn-primary" id="runBtn">تشغيل الأداة</button>
-          <button class="btn btn-ghost" id="copyBtn">نسخ النتيجة</button>
-        </div>
-        <div class="result-label">OUTPUT</div>
-        <pre class="output" id="output" aria-live="polite">ستظهر النتيجة هنا...</pre>
-        <div class="feedback" id="feedback" role="status"></div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="about-box"><div><div class="eyebrow">ABOUT THIS PROJECT</div><h2>صُممت لتسهّل بداية مشروعك.</h2><p>ABO 7RB Developer Center واجهة أمامية مستقلة. الأدوات تعالج المدخلات محلياً داخل متصفحك ولا ترسلها إلى خادم.</p></div><div class="about-badge">A7<br><small>DEV</small></div></div>
-    </section>
-  </main>
-  <footer><span>© <span id="year"></span> ABO 7RB</span><span>BUILT FOR DEVELOPERS <b>✦</b></span></footer>
-  <script src="script.js"></script>
+<button type="submit">إرسال الرسالة ✦</button>
+</form>
+</main>
 </body>
 </html>
