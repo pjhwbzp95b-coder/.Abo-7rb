@@ -3,187 +3,175 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABO 7RB — DARK HUB</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABO 7RB | SHAGHBOT</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08090d;color:#eee;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:35px 10px}
-header h1{font-size:35px;color:#a78bfa}
-header p,.desc{color:#888}
-main{max-width:1000px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}
-.card{background:#12141c;border:1px solid #292d39;border-radius:16px;padding:18px}
-h2{font-size:18px}
-input,textarea,select{width:100%;background:#090b10;color:white;border:1px solid #34394a;border-radius:9px;padding:12px;margin:7px 0}
+body{margin:0;background:#08090d;color:#eee;font-family:Arial;padding:18px}
+header{text-align:center;padding:25px}
+h1{color:#ff526c}
+nav,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button,.link{background:#ff526c;color:white;border:0;padding:11px 14px;border-radius:9px;cursor:pointer;text-decoration:none}
+.secondary{background:#252834}
+input,textarea{width:100%;padding:12px;background:#10121a;color:white;border:1px solid #343746;border-radius:9px;margin:7px 0}
 textarea{min-height:90px}
-button{background:#a78bfa;color:#100b1d;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin:5px 2px;cursor:pointer}
-.result{background:#090b10;border:1px dashed #444;padding:12px;border-radius:9px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-small{color:#999}
+main{max-width:1100px;margin:auto}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.card{background:#12141c;border:1px solid #292d39;padding:16px;border-radius:14px}
+.card p,.muted{color:#999;font-size:13px}
+.result{background:#090b10;border:1px dashed #414653;padding:12px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.tool a{color:#ff8495}
+footer{text-align:center;color:#666;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<div style="color:#a78bfa;letter-spacing:4px">ABO 7RB / TOOLKIT</div>
-<h1>DARK HUB</h1>
-<p>PRIVATE TOOLS • UTILITIES • GENERATORS</p>
+<small>ABO 7RB / SYSTEM ONLINE</small>
+<h1>🔥 SHAGHBOT</h1>
+<p class="muted">GLOBAL TOOLKIT — 40+ TOOLS</p>
 </header>
 <main>
+<nav>
+<button onclick="tab('home')">الرئيسية</button>
+<button onclick="tab('tools')">الأدوات</button>
+<button onclick="tab('directory')">دليل المواقع</button>
+</nav>
+<section id="home" class="panel active">
+<div class="card">
+<h2>مرحباً بك في SHAGHBOT</h2>
+<p>مركز أدوات رقمي يجمع أدوات محلية وروابط خدمات عالمية.</p>
+<h3 id="total"></h3>
+</div>
+</section>
+<section id="tools" class="panel">
+<h2>🧰 أدوات الموقع</h2>
 <div class="grid">
 
-<section class="card">
-<h2>🎮 Username Generator</h2>
-<input id="base" placeholder="اكتب كلمة">
-<button onclick="usernames()">Generate</button>
-<div class="result" id="users">النتيجة هنا</div>
-</section>
+<div class="card"><h3>1. مولّد يوزرات</h3><input id="word" placeholder="كلمة البداية"><button onclick="users()">توليد</button><div id="usersout" class="result"></div></div>
 
-<section class="card">
-<h2>🔐 Password Generator</h2>
-<input id="length" type="number" value="20" min="8" max="64">
-<button onclick="password()">Generate Password</button>
-<button onclick="copy('pass')">Copy</button>
-<div class="result" id="pass">النتيجة هنا</div>
-</section>
+<div class="card"><h3>2. مولّد كلمات مرور</h3><input id="plen" type="number" value="20" min="8" max="64"><button onclick="password()">توليد</button><div id="passout" class="result"></div></div>
 
-<section class="card">
-<h2>🧰 Base64 Tools</h2>
-<textarea id="txt" placeholder="اكتب النص هنا"></textarea>
-<button onclick="encode()">Encode</button>
-<button onclick="decode()">Decode</button>
-<button onclick="count()">Count</button>
-<div class="result" id="textResult"></div>
-<small>Base64 ترميز وليس تشفيرًا آمنًا.</small>
-</section>
+<div class="card"><h3>3. منسق نصوص</h3><textarea id="raw"></textarea><button onclick="clean()">تنسيق</button><div id="cleanout" class="result"></div></div>
 
-<section class="card">
-<h2>📁 File Inspector</h2>
-<input type="file" id="file">
-<div class="result" id="fileResult">اختر ملفًا</div>
-</section>
+<div class="card"><h3>4. عداد الأحرف</h3><textarea id="counter"></textarea><button onclick="count()">احسب</button><div id="countout" class="result"></div></div>
 
-<section class="card">
-<h2>🌐 Public IP</h2>
-<button onclick="ip()">Check IP</button>
-<div class="result" id="ipResult">لم يتم الفحص</div>
-</section>
+<div class="card"><h3>5. Base64 Encode</h3><textarea id="b64"></textarea><button onclick="encode()">تحويل</button><div id="b64out" class="result"></div></div>
 
-<section class="card">
-<h2>🔎 Domain Search</h2>
-<input id="domain" placeholder="example.com">
-<button onclick="searchDomain()">Search</button>
-</section>
+<div class="card"><h3>6. Base64 Decode</h3><textarea id="b64in"></textarea><button onclick="decode()">فك الترميز</button><div id="b64decode" class="result"></div></div>
 
-<section class="card">
-<h2>🔗 URL Parser</h2>
-<input id="url" placeholder="https://example.com">
-<button onclick="parse()">Parse</button>
-<div class="result" id="urlResult"></div>
-</section>
+<div class="card"><h3>7. محلل URL</h3><input id="url" placeholder="https://example.com"><button onclick="parse()">تحليل</button><div id="urlout" class="result"></div></div>
 
-<section class="card">
-<h2>📝 Private Notes</h2>
-<textarea id="notes" placeholder="اكتب ملاحظاتك"></textarea>
-<button onclick="save()">Save</button>
-<button onclick="clearNotes()">Clear</button>
-<div class="result" id="noteStatus"></div>
-</section>
+<div class="card"><h3>8. معلومات ملف</h3><input type="file" id="file"><div id="fileout" class="result"></div></div>
+
+<div class="card"><h3>9. IP العام</h3><button onclick="getip()">عرض IP</button><div id="ipout" class="result"></div></div>
+
+<div class="card"><h3>10. مولد أرقام عشوائية</h3><input id="min" type="number" value="1"><input id="max" type="number" value="100"><button onclick="number()">توليد</button><div id="numout" class="result"></div></div>
+
+<div class="card"><h3>11. تحويل إلى أحرف كبيرة</h3><textarea id="upperin"></textarea><button onclick="upper()">تحويل</button><div id="upperout" class="result"></div></div>
+
+<div class="card"><h3>12. تحويل إلى أحرف صغيرة</h3><textarea id="lowerin"></textarea><button onclick="lower()">تحويل</button><div id="lowerout" class="result"></div></div>
+
+<div class="card"><h3>13. عكس النص</h3><input id="reversein"><button onclick="reverse()">عكس</button><div id="reverseout" class="result"></div></div>
+
+<div class="card"><h3>14. إزالة التكرار من الأسطر</h3><textarea id="dupin"></textarea><button onclick="dedup()">تنظيف</button><div id="dupout" class="result"></div></div>
+
+<div class="card"><h3>15. مولد UUID</h3><button onclick="uuid()">توليد</button><div id="uuidout" class="result"></div></div>
+
+<div class="card"><h3>16. مولد لون HEX</h3><button onclick="color()">توليد</button><div id="colorout" class="result"></div></div>
+
+<div class="card"><h3>17. تحويل HEX إلى RGB</h3><input id="hex" placeholder="#ff526c"><button onclick="hexrgb()">تحويل</button><div id="rgbout" class="result"></div></div>
+
+<div class="card"><h3>18. حساب العمر</h3><input id="birth" type="date"><button onclick="age()">احسب</button><div id="ageout" class="result"></div></div>
+
+<div class="card"><h3>19. حساب الأيام بين تاريخين</h3><input id="date1" type="date"><input id="date2" type="date"><button onclick="days()">احسب</button><div id="daysout" class="result"></div></div>
+
+<div class="card"><h3>20. تحويل النص إلى URL</h3><textarea id="uriin"></textarea><button onclick="uri()">تحويل</button><div id="uriout" class="result"></div></div>
+
+<div class="card"><h3>21. فك URL</h3><textarea id="uridecin"></textarea><button onclick="uridec()">فك التحويل</button><div id="uridecout" class="result"></div></div>
+
+<div class="card"><h3>22. مولد QR</h3><input id="qrtext" placeholder="رابط أو نص"><button onclick="qr()">إنشاء QR</button><div id="qrout" class="result"></div></div>
+
+<div class="card"><h3>23. ملاحظات محلية</h3><textarea id="notes"></textarea><button onclick="save()">حفظ</button><button onclick="clearNotes()">مسح</button><div id="notesout" class="result"></div></div>
+
+<div class="card"><h3>24. ساعة الجهاز</h3><button onclick="time()">عرض الوقت</button><div id="timeout" class="result"></div></div>
+
+<div class="card"><h3>25. حساب النسبة المئوية</h3><input id="part" type="number" placeholder="القيمة"><input id="whole" type="number" placeholder="الإجمالي"><button onclick="percent()">احسب</button><div id="percentout" class="result"></div></div>
+
+<div class="card"><h3>26. تحويل KB إلى MB</h3><input id="kb" type="number"><button onclick="convertKB()">تحويل</button><div id="kbout" class="result"></div></div>
+
+<div class="card"><h3>27. تحويل Celsius إلى Fahrenheit</h3><input id="cel" type="number"><button onclick="convertTemp()">تحويل</button><div id="tempout" class="result"></div></div>
+
+<div class="card"><h3>28. عداد الكلمات</h3><textarea id="wordsin"></textarea><button onclick="wordCount()">احسب</button><div id="wordsout" class="result"></div></div>
+
+<div class="card"><h3>29. توليد نص عشوائي</h3><button onclick="randomText()">توليد</button><div id="randomout" class="result"></div></div>
+
+<div class="card"><h3>30. فحص صيغة البريد</h3><input id="email" placeholder="name@example.com"><button onclick="emailCheck()">تحقق من الصيغة</button><div id="emailout" class="result"></div></div>
 
 </div>
+</section>
+<section id="directory" class="panel">
+<h2>🌍 دليل المواقع والخدمات</h2>
+<input id="search" placeholder="ابحث عن أداة..." oninput="render()">
+<div class="filters">
+<button class="secondary" onclick="filter('all')">الكل</button>
+<button class="secondary" onclick="filter('global')">عالمي</button>
+<button class="secondary" onclick="filter('middle')">الشرق الأوسط</button>
+<button class="secondary" onclick="filter('saudi')">السعودية</button>
+</div>
+<div id="list" class="grid"></div>
+</section>
 </main>
-
+<footer>ABO 7RB · SHAGHBOT</footer>
 <script>
-const el=id=>document.getElementById(id);
-
-function usernames(){
-let b=el('base').value.trim()||'user';
-let words=['Ghost','Void','Dark','Zero','Nova','Prime','Vex','Night'];
-let out=[];
-for(let i=0;i<10;i++)
-out.push(b+words[Math.floor(Math.random()*words.length)]+Math.floor(Math.random()*999));
-el('users').textContent=out.join('\n');
+const $=id=>document.getElementById(id);
+function tab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function users(){let b=$('word').value||'user',a=[];for(let i=0;i<20;i++)a.push(b+Math.random().toString(36).slice(2,7));$('usersout').textContent=a.join('\n')}
+function password(){let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*',n=Math.max(8,Math.min(64,+$('plen').value||20)),a=new Uint32Array(n);crypto.getRandomValues(a);$('passout').textContent=Array.from(a,x=>c[x%c.length]).join('')}
+function clean(){$('cleanout').textContent=$('raw').value.trim().replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n')}
+function count(){let s=$('counter').value;$('countout').textContent='الأحرف: '+[...s].length+'\nالكلمات: '+(s.trim()?s.trim().split(/\s+/).length:0)}
+function encode(){try{$('b64out').textContent=btoa(unescape(encodeURIComponent($('b64').value)))}catch(e){$('b64out').textContent='خطأ'}}
+function decode(){try{$('b64decode').textContent=decodeURIComponent(escape(atob($('b64in').value.trim())))}catch(e){$('b64decode').textContent='نص غير صالح'}}
+function parse(){try{let u=new URL($('url').value);$('urlout').textContent='Host: '+u.host+'\nProtocol: '+u.protocol+'\nPath: '+u.pathname+'\nQuery: '+u.search}catch(e){$('urlout').textContent='رابط غير صالح'}}
+$('file').onchange=e=>{let f=e.target.files[0];if(f)$('fileout').textContent=f.name+'\n'+f.size+' bytes\n'+f.type}
+async function getip(){ $('ipout').textContent='جاري التحميل';try{let r=await fetch('https://api.ipify.org?format=json');$('ipout').textContent=(await r.json()).ip}catch(e){$('ipout').textContent='تعذر الاتصال'}}
+function number(){let a=+$('min').value,b=+$('max').value;$('numout').textContent=a<=b?Math.floor(Math.random()*(b-a+1))+a:'تأكد من القيم'}
+function upper(){$('upperout').textContent=$('upperin').value.toUpperCase()}
+function lower(){$('lowerout').textContent=$('lowerin').value.toLowerCase()}
+function reverse(){$('reverseout').textContent=[...$('reversein').value].reverse().join('')}
+function dedup(){$('dupout').textContent=[...new Set($('dupin').value.split('\n'))].join('\n')}
+function uuid(){$('uuidout').textContent=crypto.randomUUID()}
+function color(){let c='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');$('colorout').textContent=c;$('colorout').style.borderColor=c}
+function hexrgb(){let h=$('hex').value.replace('#','');if(!/^[0-9a-f]{6}$/i.test(h)){$('rgbout').textContent='HEX غير صالح';return}let n=parseInt(h,16);$('rgbout').textContent=`rgb(${n>>16}, ${(n>>8)&255}, ${n&255})`}
+function age(){let d=new Date($('birth').value);if(isNaN(d))return $('ageout').textContent='اختر تاريخاً';let n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$('ageout').textContent='العمر بالسنوات: '+a}
+function days(){let a=new Date($('date1').value),b=new Date($('date2').value);if(isNaN(a)||isNaN(b))return $('daysout').textContent='اختر التاريخين';$('daysout').textContent=Math.abs(Math.round((b-a)/86400000))+' يوم'}
+function uri(){$('uriout').textContent=encodeURIComponent($('uriin').value)}
+function uridec(){try{$('uridecout').textContent=decodeURIComponent($('uridecin').value)}catch(e){$('uridecout').textContent='صيغة غير صالحة'}}
+function qr(){let t=$('qrtext').value;if(!t)return;$('qrout').innerHTML='<img alt="QR" width="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(t)+'">'}
+function save(){localStorage.setItem('shag-notes',$('notes').value);$('notesout').textContent='تم الحفظ محلياً'}
+function clearNotes(){localStorage.removeItem('shag-notes');$('notes').value='';$('notesout').textContent='تم المسح'}
+$('notes').value=localStorage.getItem('shag-notes')||''
+function time(){$('timeout').textContent=new Date().toLocaleString()}
+function percent(){let a=+$('part').value,b=+$('whole').value;$('percentout').textContent=b?((a/b)*100).toFixed(2)+'%':'أدخل إجمالياً غير صفر'}
+function convertKB(){$('kbout').textContent=(+$('kb').value/1024).toFixed(3)+' MB'}
+function convertTemp(){$('tempout').textContent=((+$('cel').value*9/5)+32).toFixed(1)+' °F'}
+function wordCount(){let s=$('wordsin').value.trim();$('wordsout').textContent=s?s.split(/\s+/).length+' كلمة':'0 كلمة'}
+function randomText(){let a=['Nova','Ghost','Shadow','Zero','Abo','Prime','Vortex','Night'];$('randomout').textContent=Array.from({length:8},()=>a[Math.random()*a.length|0]+Math.floor(Math.random()*999)).join('\n')}
+function emailCheck(){$('emailout').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value)?'صيغة البريد تبدو صحيحة':'صيغة البريد غير صحيحة'}
+const sites=[
+['Google','بحث','global','https://google.com'],['Bing','بحث','global','https://bing.com'],['DuckDuckGo','بحث وخصوصية','global','https://duckduckgo.com'],['Google Translate','ترجمة','global','https://translate.google.com'],['DeepL','ترجمة','global','https://deepl.com'],['Google Maps','خرائط','global','https://maps.google.com'],['OpenStreetMap','خرائط','global','https://openstreetmap.org'],['GitHub','برمجة','global','https://github.com'],['GitLab','برمجة','global','https://gitlab.com'],['CodePen','برمجة','global','https://codepen.io'],['Replit','برمجة','global','https://replit.com'],['W3Schools','تعليم برمجة','global','https://w3schools.com'],['MDN','توثيق برمجي','global','https://developer.mozilla.org'],['Stack Overflow','أسئلة برمجية','global','https://stackoverflow.com'],['Canva','تصميم','global','https://canva.com'],['Photopea','تصميم','global','https://photopea.com'],['Figma','تصميم','global','https://figma.com'],['Pixlr','تصميم','global','https://pixlr.com'],['Google Docs','مستندات','global','https://docs.google.com'],['Google Sheets','جداول','global','https://sheets.google.com'],['Google Drive','تخزين','global','https://drive.google.com'],['Dropbox','تخزين','global','https://dropbox.com'],['OneDrive','تخزين','global','https://onedrive.live.com'],['Smallpdf','PDF','global','https://smallpdf.com'],['iLovePDF','PDF','global','https://ilovepdf.com'],['PDF24','PDF','global','https://tools.pdf24.org'],['Khan Academy','تعليم','global','https://khanacademy.org'],['Coursera','تعليم','global','https://coursera.org'],['edX','تعليم','global','https://edx.org'],['Wikipedia','موسوعة','global','https://wikipedia.org'],['Gmail','بريد','global','https://mail.google.com'],['Outlook','بريد','global','https://outlook.live.com'],['Trello','تنظيم','global','https://trello.com'],['Notion','تنظيم','global','https://notion.so'],
+['أبشر','حكومة السعودية','saudi','https://absher.sa'],['نفاذ','حكومة السعودية','saudi','https://iam.gov.sa'],['توكلنا','حكومة السعودية','saudi','https://ta.sdaia.gov.sa'],['بلدي','حكومة السعودية','saudi','https://balady.gov.sa'],['زاتكا','حكومة السعودية','saudi','https://zatca.gov.sa'],['سبل','خدمات السعودية','saudi','https://splonline.com.sa'],['مدرستي','تعليم السعودية','saudi','https://schools.madrasati.sa'],
+['بوابة الإمارات','حكومة الإمارات','middle','https://u.ae'],['حكومي قطر','حكومة قطر','middle','https://hukoomi.gov.qa'],['البوابة البحرينية','حكومة البحرين','middle','https://bahrain.bh'],['البوابة العمانية','حكومة عمان','middle','https://oman.om'],['البوابة الكويتية','حكومة الكويت','middle','https://e.gov.kw']
+];
+let region='all';
+function filter(r){region=r;render()}
+function render(){
+let q=$('search').value.toLowerCase();
+let a=sites.filter(s=>(region==='all'||s[2]===region)&&s.join(' ').toLowerCase().includes(q));
+$('list').innerHTML=a.map(s=>`<div class="card tool"><h3>${s[0]}</h3><p>${s[1]}</p><a href="${s[3]}" target="_blank" rel="noopener">فتح الموقع ↗</a></div>`).join('');
+$('total').textContent='30 أداة محلية + '+sites.length+' موقعاً وخدمة في الدليل';
 }
-
-function password(){
-let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
-let n=Math.max(8,Math.min(64,Number(el('length').value)||20));
-let a=new Uint32Array(n);
-crypto.getRandomValues(a);
-el('pass').textContent=Array.from(a,x=>chars[x%chars.length]).join('');
-}
-
-function encode(){
-try{el('textResult').textContent=btoa(unescape(encodeURIComponent(el('txt').value)))}
-catch(e){el('textResult').textContent='خطأ في الترميز'}
-}
-
-function decode(){
-try{el('textResult').textContent=decodeURIComponent(escape(atob(el('txt').value.trim())))}
-catch(e){el('textResult').textContent='Base64 غير صالح'}
-}
-
-function count(){
-let s=el('txt').value;
-el('textResult').textContent='Characters: '+[...s].length+
-'\nWords: '+(s.trim()?s.trim().split(/\s+/).length:0);
-}
-
-function copy(id){
-navigator.clipboard.writeText(el(id).textContent)
-.then(()=>alert('Copied'))
-.catch(()=>alert('انسخ النص يدويًا'));
-}
-
-el('file').addEventListener('change',e=>{
-let f=e.target.files[0];
-if(!f)return;
-el('fileResult').textContent=
-'Name: '+f.name+
-'\nSize: '+(f.size/1024).toFixed(2)+' KB'+
-'\nType: '+(f.type||'Unknown');
-});
-
-async function ip(){
-el('ipResult').textContent='Loading...';
-try{
-let r=await fetch('https://api.ipify.org?format=json');
-let d=await r.json();
-el('ipResult').textContent='Public IP: '+d.ip;
-}catch(e){
-el('ipResult').textContent='تعذر جلب IP';
-}
-}
-
-function searchDomain(){
-let d=el('domain').value.trim();
-if(d)window.open('https://www.google.com/search?q='+encodeURIComponent(d+' domain information'),'_blank');
-}
-
-function parse(){
-try{
-let u=new URL(el('url').value);
-el('urlResult').textContent=
-'Protocol: '+u.protocol+
-'\nHost: '+u.host+
-'\nPath: '+u.pathname+
-'\nQuery: '+u.search;
-}catch(e){
-el('urlResult').textContent='رابط غير صالح';
-}
-}
-
-el('notes').value=localStorage.getItem('abo7rb_notes')||'';
-
-function save(){
-localStorage.setItem('abo7rb_notes',el('notes').value);
-el('noteStatus').textContent='تم الحفظ';
-}
-
-function clearNotes(){
-localStorage.removeItem('abo7rb_notes');
-el('notes').value='';
-el('noteStatus').textContent='تم المسح';
-}
+render();
 </script>
 </body>
 </html>
