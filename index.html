@@ -1,180 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abo 7rb | رسالتك</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABO 7RB — DARK HUB</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #080611;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(#fff 1px, transparent 1px),
-    radial-gradient(#a77bff 1px, transparent 1px);
-  background-size: 65px 65px, 95px 95px;
-  animation: moveStars 25s linear infinite;
-  opacity: .55;
-}
-
-@keyframes moveStars {
-  from { background-position: 0 0, 20px 30px; }
-  to { background-position: 500px 700px, -400px 500px; }
-}
-
-.container {
-  position: relative;
-  width: 90%;
-  max-width: 420px;
-  padding: 30px 22px;
-  text-align: center;
-  background: rgba(24, 17, 42, .92);
-  border: 1px solid #a77bff;
-  border-radius: 20px;
-  box-shadow: 0 0 35px #6e35a855;
-}
-
-h1 {
-  color: #d9b76e;
-  margin-bottom: 10px;
-}
-
-p {
-  color: #c8bddb;
-  font-size: 14px;
-}
-
-input, textarea {
-  width: 100%;
-  margin-top: 14px;
-  padding: 14px;
-  border: 1px solid #684a91;
-  border-radius: 10px;
-  background: #100c1b;
-  color: white;
-  font-size: 15px;
-  outline: none;
-}
-
-textarea {
-  height: 130px;
-  resize: none;
-}
-
-button {
-  width: 100%;
-  margin-top: 18px;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #7541b5, #b18a43);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-#status {
-  margin-top: 18px;
-  color: #d9b76e;
-  min-height: 20px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#eee;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:35px 10px}
+header h1{font-size:35px;color:#a78bfa}
+header p,.desc{color:#888}
+main{max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}
+.card{background:#12141c;border:1px solid #292d39;border-radius:16px;padding:18px}
+h2{font-size:18px}
+input,textarea,select{width:100%;background:#090b10;color:white;border:1px solid #34394a;border-radius:9px;padding:12px;margin:7px 0}
+textarea{min-height:90px}
+button{background:#a78bfa;color:#100b1d;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin:5px 2px;cursor:pointer}
+.result{background:#090b10;border:1px dashed #444;padding:12px;border-radius:9px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#999}
 </style>
 </head>
-
 <body>
+<header>
+<div style="color:#a78bfa;letter-spacing:4px">ABO 7RB / TOOLKIT</div>
+<h1>DARK HUB</h1>
+<p>PRIVATE TOOLS • UTILITIES • GENERATORS</p>
+</header>
+<main>
+<div class="grid">
 
-<div class="stars"></div>
+<section class="card">
+<h2>🎮 Username Generator</h2>
+<input id="base" placeholder="اكتب كلمة">
+<button onclick="usernames()">Generate</button>
+<div class="result" id="users">النتيجة هنا</div>
+</section>
 
-<div class="container">
-  <h1>✦ Abo 7rb ✦</h1>
-  <p>اترك رسالتك هنا، وستصلني بشكل خاص.</p>
+<section class="card">
+<h2>🔐 Password Generator</h2>
+<input id="length" type="number" value="20" min="8" max="64">
+<button onclick="password()">Generate Password</button>
+<button onclick="copy('pass')">Copy</button>
+<div class="result" id="pass">النتيجة هنا</div>
+</section>
 
-  <form id="messageForm">
-    <input
-      type="text"
-      name="name"
-      placeholder="اسمك (اختياري)"
-    >
+<section class="card">
+<h2>🧰 Base64 Tools</h2>
+<textarea id="txt" placeholder="اكتب النص هنا"></textarea>
+<button onclick="encode()">Encode</button>
+<button onclick="decode()">Decode</button>
+<button onclick="count()">Count</button>
+<div class="result" id="textResult"></div>
+<small>Base64 ترميز وليس تشفيرًا آمنًا.</small>
+</section>
 
-    <textarea
-      name="message"
-      placeholder="اكتب رسالتك هنا..."
-      required
-    ></textarea>
+<section class="card">
+<h2>📁 File Inspector</h2>
+<input type="file" id="file">
+<div class="result" id="fileResult">اختر ملفًا</div>
+</section>
 
-    <button id="sendButton" type="submit">
-      إرسال الرسالة ✦
-    </button>
-  </form>
+<section class="card">
+<h2>🌐 Public IP</h2>
+<button onclick="ip()">Check IP</button>
+<div class="result" id="ipResult">لم يتم الفحص</div>
+</section>
 
-  <div id="status"></div>
+<section class="card">
+<h2>🔎 Domain Search</h2>
+<input id="domain" placeholder="example.com">
+<button onclick="searchDomain()">Search</button>
+</section>
+
+<section class="card">
+<h2>🔗 URL Parser</h2>
+<input id="url" placeholder="https://example.com">
+<button onclick="parse()">Parse</button>
+<div class="result" id="urlResult"></div>
+</section>
+
+<section class="card">
+<h2>📝 Private Notes</h2>
+<textarea id="notes" placeholder="اكتب ملاحظاتك"></textarea>
+<button onclick="save()">Save</button>
+<button onclick="clearNotes()">Clear</button>
+<div class="result" id="noteStatus"></div>
+</section>
+
 </div>
+</main>
 
 <script>
-const form = document.getElementById("messageForm");
-const button = document.getElementById("sendButton");
-const statusText = document.getElementById("status");
+const el=id=>document.getElementById(id);
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+function usernames(){
+let b=el('base').value.trim()||'user';
+let words=['Ghost','Void','Dark','Zero','Nova','Prime','Vex','Night'];
+let out=[];
+for(let i=0;i<10;i++)
+out.push(b+words[Math.floor(Math.random()*words.length)]+Math.floor(Math.random()*999));
+el('users').textContent=out.join('\n');
+}
 
-  button.disabled = true;
-  statusText.textContent = "جاري إرسال رسالتك...";
+function password(){
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+let n=Math.max(8,Math.min(64,Number(el('length').value)||20));
+let a=new Uint32Array(n);
+crypto.getRandomValues(a);
+el('pass').textContent=Array.from(a,x=>chars[x%chars.length]).join('');
+}
 
-  try {
-    const response = await fetch(
-      "https://formsubmit.co/el/tokajab80501776@gmail.com",
-      {
-        method: "POST",
-        headers: {
-          "Accept": "application/json"
-        },
-        body: new FormData(form)
-      }
-    );
+function encode(){
+try{el('textResult').textContent=btoa(unescape(encodeURIComponent(el('txt').value)))}
+catch(e){el('textResult').textContent='خطأ في الترميز'}
+}
 
-    const result = await response.json();
+function decode(){
+try{el('textResult').textContent=decodeURIComponent(escape(atob(el('txt').value.trim())))}
+catch(e){el('textResult').textContent='Base64 غير صالح'}
+}
 
-    if (response.ok && result.success) {
-      form.reset();
-      statusText.textContent =
-        "✦ تم وصول رسالتك، شكراً لك! ✦";
-    } else {
-      statusText.textContent =
-        "تعذر الإرسال: " +
-        (result.message || "حاول مرة أخرى");
-    }
+function count(){
+let s=el('txt').value;
+el('textResult').textContent='Characters: '+[...s].length+
+'\nWords: '+(s.trim()?s.trim().split(/\s+/).length:0);
+}
 
-  } catch (error) {
-    statusText.textContent =
-      "حدث خطأ في الاتصال، حاول مجدداً.";
-  }
+function copy(id){
+navigator.clipboard.writeText(el(id).textContent)
+.then(()=>alert('Copied'))
+.catch(()=>alert('انسخ النص يدويًا'));
+}
 
-  button.disabled = false;
+el('file').addEventListener('change',e=>{
+let f=e.target.files[0];
+if(!f)return;
+el('fileResult').textContent=
+'Name: '+f.name+
+'\nSize: '+(f.size/1024).toFixed(2)+' KB'+
+'\nType: '+(f.type||'Unknown');
 });
-</script>
 
+async function ip(){
+el('ipResult').textContent='Loading...';
+try{
+let r=await fetch('https://api.ipify.org?format=json');
+let d=await r.json();
+el('ipResult').textContent='Public IP: '+d.ip;
+}catch(e){
+el('ipResult').textContent='تعذر جلب IP';
+}
+}
+
+function searchDomain(){
+let d=el('domain').value.trim();
+if(d)window.open('https://www.google.com/search?q='+encodeURIComponent(d+' domain information'),'_blank');
+}
+
+function parse(){
+try{
+let u=new URL(el('url').value);
+el('urlResult').textContent=
+'Protocol: '+u.protocol+
+'\nHost: '+u.host+
+'\nPath: '+u.pathname+
+'\nQuery: '+u.search;
+}catch(e){
+el('urlResult').textContent='رابط غير صالح';
+}
+}
+
+el('notes').value=localStorage.getItem('abo7rb_notes')||'';
+
+function save(){
+localStorage.setItem('abo7rb_notes',el('notes').value);
+el('noteStatus').textContent='تم الحفظ';
+}
+
+function clearNotes(){
+localStorage.removeItem('abo7rb_notes');
+el('notes').value='';
+el('noteStatus').textContent='تم المسح';
+}
+</script>
 </body>
 </html>
